@@ -1,34 +1,9 @@
-import { useEffect, useState } from "react"
-// @ts-expect-error -- No types found
-import ChessWebAPI from 'chess-web-api'
+import { useChessStats } from "@/hooks/use-chess-stats"
 import { BulletChess, BlitzChess, RapidChess } from "../svgs"
 import { Skeleton } from "../ui/skeleton"
 
-var chessAPI = new ChessWebAPI()
-
 export default function ChessStats() {
-  const [isLoading, setIsLoading] = useState<boolean>(true)
-  const [stats, setStats] = useState<{ bullet: number, blitz: number, rapid: number } | null>(null)
-
-  async function getChessStats() {
-    setIsLoading(true)
-    try {
-      const stats = await chessAPI.getPlayerStats('samposwal')
-
-      const body = stats.body
-      const bulletRating = body.chess_bullet?.last?.rating || 0
-      const blitzRating = body.chess_blitz?.last?.rating || 0
-      const rapidRating = body.chess_rapid?.last?.rating || 0
-
-      setStats({ bullet: bulletRating, blitz: blitzRating, rapid: rapidRating })
-    } catch (error) {
-      console.error(`Error while fetching chess stats: ${error}`)
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  useEffect(() => { getChessStats() }, [])
+  const { stats, isLoading } = useChessStats()
 
   const cards = [
     { name: "Bullet", rating: stats?.bullet, Icon: BulletChess },

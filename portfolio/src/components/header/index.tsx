@@ -1,26 +1,33 @@
 import BlurFade from "../magicui/blur-fade"
 import { GithubSvg, LinkedinSvg, MailSvg, TwitterSvg } from "../svgs"
 import BlurFadeText from "../magicui/blur-fade-text"
-import { blurFadeDelay, description } from "@/constants"
+import { blurFadeDelay, description, socials } from "@/constants"
 import { SettingsMobile } from "@/components/settings"
 
 const BLUR_FADE_DELAY = 0.04
 
+const SOCIAL_LINKS = [
+  { label: "GitHub", href: socials.github, Icon: GithubSvg },
+  { label: "X (Twitter)", href: socials.twitter, Icon: TwitterSvg },
+  { label: "LinkedIn", href: socials.linkedin, Icon: LinkedinSvg },
+  { label: "Email", href: `mailto:${socials.email}`, Icon: MailSvg },
+]
+
 function SocialLinks() {
   return (
     <>
-      <a href="https://github.com/poswalsameer" target="_blank">
-        <GithubSvg />
-      </a>
-      <a href="https://twitter.com/samposwal" target="_blank">
-        <TwitterSvg />
-      </a>
-      <a href="https://www.linkedin.com/in/sameerposwal" target="_blank">
-        <LinkedinSvg />
-      </a>
-      <a href="mailto:poswalsameer2003@gmail.com" target="_blank">
-        <MailSvg />
-      </a>
+      {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          className="-m-1.5 p-1.5 transition-transform duration-100 ease-out active:scale-[0.92]"
+        >
+          <Icon />
+        </a>
+      ))}
     </>
   )
 }
@@ -35,7 +42,7 @@ export default function Header() {
         >
           {/* Top row: name + desktop socials / mobile gear */}
           <div className="w-full flex justify-between items-center">
-            <div className="text-2xl font-medium tracking-tight text-white">Hi, I'm Sameer</div>
+            <div className="text-2xl font-medium tracking-tight text-white">Hi, I’m Sameer</div>
             <div className="flex items-center gap-x-3">
               <div className="hidden sm:flex gap-x-4 items-center text-white">
                 <SocialLinks />

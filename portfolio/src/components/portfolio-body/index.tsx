@@ -33,7 +33,8 @@ export default function PortfolioBody() {
                   <TooltipTrigger asChild>
                     <TabsTrigger
                       value={t.id}
-                      className={`flex items-center justify-center h-8 px-3 rounded-md transition-all bg-transparent !bg-transparent shadow-none data-[state=active]:bg-transparent data-[state=active]:shadow-none ${tab === t.id
+                      aria-label={t.label}
+                      className={`flex items-center justify-center h-8 px-3 rounded-md bg-transparent !bg-transparent shadow-none data-[state=active]:bg-transparent data-[state=active]:shadow-none transition-[color,transform] duration-100 ease-out active:scale-[0.94] ${tab === t.id
                           ? "text-white underline underline-offset-2"
                           : "text-zinc-400 hover:text-zinc-200"
                         }`}

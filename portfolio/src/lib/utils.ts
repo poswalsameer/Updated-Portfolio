@@ -35,3 +35,10 @@ export function formatDate(date: string) {
     return `${fullDate} (${yearsAgo}y ago)`;
   }
 }
+
+// Cloudinary delivery transforms: f_auto serves WebP/AVIF where supported,
+// q_auto picks the compression, c_fill crops to the requested box.
+export function cloudinaryUrl(url: string, size: string, crop: "fill" | "limit" = "fill") {
+  if (!url.includes("res.cloudinary.com")) return url
+  return url.replace("/upload/", `/upload/f_auto,q_auto,c_${crop},${size}/`)
+}

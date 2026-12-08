@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils"
 import { schibstedGrotesk } from "@/fonts"
 import { Analytics } from "@vercel/analytics/react"
 import { Metadata } from "next"
-import { BackgroundProvider } from "@/context/background-context"
 
 export const metadata: Metadata = {
   title: "Sameer Poswal",
@@ -17,17 +16,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-screen bg-zinc-900 border-l border-r border-zinc-900 sm:border-zinc-700 max-w-2xl mx-auto",
-          schibstedGrotesk.className
-        )}
-      >
-
-        <BackgroundProvider>
-          <Analytics />
-          {children}
-        </BackgroundProvider>
+      <body className={cn("min-h-screen bg-zinc-900", schibstedGrotesk.className)}>
+        <Analytics />
+        {children}
       </body>
     </html>
   )

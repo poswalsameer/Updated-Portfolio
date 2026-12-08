@@ -10,8 +10,9 @@ export default function Skills() {
       </BlurFade>
       <div className="flex flex-wrap gap-2">
         {skills.map((skill, id) => (
-          <BlurFade key={skill} delay={blurFadeDelay * 10 + id * 0.05}>
-            <Badge className="bg-zinc-400/15 font-medium text-sm text-white rounded-none py-1 hover:bg-zinc-400/20 cursor-pointer" key={skill}>{skill}</Badge>
+          // 20ms apart, capped at 0.3s, so the whole list lands quickly.
+          <BlurFade key={skill} delay={blurFadeDelay * 10 + Math.min(id * 0.02, 0.3)}>
+            <Badge className="bg-zinc-400/15 font-medium text-sm text-white rounded-none py-1 hover:bg-zinc-400/15 cursor-default" key={skill}>{skill}</Badge>
           </BlurFade>
         ))}
       </div>

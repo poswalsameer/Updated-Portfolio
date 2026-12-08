@@ -4,7 +4,7 @@ export default function Projects() {
   return (
     <div className="flex flex-col gap-y-8">
       {projects.map((project) => (
-        <div className="w-full flex flex-col gap-y-3 sm:gap-y-2">
+        <div key={project.title} className="w-full flex flex-col gap-y-3 sm:gap-y-2">
           <div className="flex items-start justify-between gap-4">
             <h3 className="text-base font-medium text-white">
               {project.title}

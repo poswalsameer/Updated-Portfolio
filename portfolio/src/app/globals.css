@@ -259,3 +259,9 @@
     border-color: #e4e4e7 !important;
     background-color: #fafafa !important;
   }
+/* Theme switch cross-fade (see background-context): short and gentle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease;
+}

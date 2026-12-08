@@ -56,7 +56,7 @@ export default function SettingsButton({ variant = "desktop", className }: Setti
           isLight && !isDesktop && "text-black/60 hover:text-black",
         )}
       >
-        <Settings className={cn("h-[18px] w-[18px] transition-transform duration-700 ease-in-out", open && "rotate-90")} />
+        <Settings className={cn("h-[18px] w-[18px] transition-transform duration-300 ease-out", open && "rotate-90")} />
       </button>
 
       <AnimatePresence>
@@ -65,7 +65,9 @@ export default function SettingsButton({ variant = "desktop", className }: Setti
             initial={{ opacity: 0, y: isDesktop ? 6 : -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: isDesktop ? 6 : -6, scale: 0.97 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
+            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+            // Grow out of the gear: it sits bottom-right on desktop, top-right on mobile.
+            style={{ transformOrigin: isDesktop ? "bottom right" : "top right" }}
             className={cn(
               "absolute z-20 flex gap-2 border shadow-lg p-2 rounded-none",
               isDesktop ? "bottom-full mb-2 right-0" : "top-full mt-2 right-0",
@@ -79,7 +81,7 @@ export default function SettingsButton({ variant = "desktop", className }: Setti
                   key={opt.id}
                   aria-label={opt.name}
                   onClick={() => setBackground(opt.id as BackgroundId)}
-                  className={cn("h-7 w-7 border flex items-center justify-center transition-none rounded-none")}
+                  className={cn("h-7 w-7 border flex items-center justify-center rounded-none transition-transform duration-100 ease-out active:scale-[0.9]")}
                   style={{
                     backgroundColor: opt.value,
                     borderColor: isActive

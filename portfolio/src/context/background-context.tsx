@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useContext, useEffect, useState } from "react"
+import { flushSync } from "react-dom"
 
 export type BackgroundId = "default" | "olive" | "black" | "warm" | "white"
 
@@ -41,8 +42,19 @@ export function BackgroundProvider({ children }: { children: React.ReactNode }) 
   }, [])
 
   const setBackground = (id: BackgroundId) => {
-    setBackgroundState(id)
-    localStorage.setItem("portfolio-bg", id)
+    const apply = () => {
+      setBackgroundState(id)
+      try {
+        localStorage.setItem("portfolio-bg", id)
+      } catch {
+        // storage unavailable: the choice just isn't remembered
+      }
+    }
+    // Cross-fade between themes (View Transitions) so a dark → white switch
+    // isn't an abrupt flash. Browsers without support switch instantly.
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown }
+    if (doc.startViewTransition) doc.startViewTransition(() => flushSync(apply))
+    else apply()
   }
 
   const current = BACKGROUND_OPTIONS.find((o) => o.id === background) ?? BACKGROUND_OPTIONS[0]
